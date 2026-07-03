@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Plant Disease Prediction System</h1>
+
+    <p class="subtitle">
+        Predict Plant Disease Risk using Machine Learning (LightGBM)
+    </p>
+
+    <hr>
+
+    <form action="/predict" method="POST">
+
+        <div class="grid">
+
+            <!-- Crop -->
+
+            <div class="input-box">
+
+                <label>Crop Type</label>
+
+                <select name="crop_type" required>
+
+                    {% for crop in crop_types %}
+
+                    <option value="{{ crop }}">{{ crop }}</option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Season -->
+
+            <div class="input-box">
+
+                <label>Season</label>
+
+                <select name="season" required>
+
+                    {% for season in seasons %}
+
+                    <option value="{{ season }}">{{ season }}</option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Temperature -->
+
+            <div class="input-box">
+
+                <label>Temperature (°C)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="temperature_C"
+                       required>
+
+            </div>
+
+            <!-- Humidity -->
+
+            <div class="input-box">
+
+                <label>Humidity (%)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="humidity_percent"
+                       required>
+
+            </div>
+
+            <!-- Rainfall -->
+
+            <div class="input-box">
+
+                <label>Rainfall (mm)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="rainfall_mm"
+                       required>
+
+            </div>
+
+            <!-- Soil Moisture -->
+
+            <div class="input-box">
+
+                <label>Soil Moisture (%)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="soil_moisture_percent"
+                       required>
+
+            </div>
+
+            <!-- Leaf Wetness -->
+
+            <div class="input-box">
+
+                <label>Leaf Wetness Hours</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="leaf_wetness_hours"
+                       required>
+
+            </div>
+
+            <!-- Wind -->
+
+            <div class="input-box">
+
+                <label>Wind Speed (km/h)</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="wind_speed_kmph"
+                       required>
+
+            </div>
+
+            <!-- Soil PH -->
+
+            <div class="input-box">
+
+                <label>Soil pH</label>
+
+                <input type="number"
+                       step="0.1"
+                       name="soil_pH"
+                       required>
+
+            </div>
+
+            <!-- Nitrogen -->
+
+            <div class="input-box">
+
+                <label>Nitrogen Level</label>
+
+                <select name="nitrogen_level">
+
+                    {% for n in nitrogen_levels %}
+
+                    <option value="{{ n }}">{{ n }}</option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Previous History -->
+
+            <div class="input-box">
+
+                <label>Previous Disease History</label>
+
+                <select name="previous_disease_history">
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+
+            <!-- Days -->
+
+            <div class="input-box">
+
+                <label>Days Since Planting</label>
+
+                <input type="number"
+                       name="days_since_planting"
+                       required>
+
+            </div>
+
+            <!-- Disease Occurred -->
+
+            <div class="input-box">
+
+                <label>Disease Occurred</label>
+
+                <select name="disease_occurred">
+
+                    <option value="0">No</option>
+
+                    <option value="1">Yes</option>
+
+                </select>
+
+            </div>
+
+            <!-- Disease Type -->
+
+            <div class="input-box">
+
+                <label>Disease Type</label>
+
+                <select name="disease_type">
+
+                    {% for disease in disease_types %}
+
+                    <option value="{{ disease }}">{{ disease }}</option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit">
+
+            Predict Disease Risk
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
